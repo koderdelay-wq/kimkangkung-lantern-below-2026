@@ -180,7 +180,7 @@
         <h1 id="page-title">Crack the cube.</h1>
         <p class="hero-copy">Make moves, load a scramble, and follow a clear step-by-step solution. Your virtual cube keeps track of every turn.</p>
       </div>
-      <div class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="statusText">Cube is solved</span></div>
+      <div class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="statusText" aria-live="polite">Cube is solved</span></div>
     </section>
 
     <section class="workspace" aria-label="Cube solver">
@@ -262,6 +262,7 @@
       const notice = document.querySelector("#notice");
       let stickers = [];
       let history = [];
+      let moveCount = 0;
       let solution = null;
       let solutionIndex = 0;
 
@@ -297,6 +298,13 @@
         if (normal[1] === -1) return ["D", (1 - z) * 3 + x + 1];
         if (normal[0] === 1) return ["R", (1 - y) * 3 + 1 - z];
         return ["L", (1 - y) * 3 + z + 1];
+      }
+
+      function isSolvedCube() {
+        return stickers.every(sticker => {
+          const [face] = faceletIndex(sticker.position, sticker.normal);
+          return sticker.color === face;
+        });
       }
 
       function rotateVector(vector, axis, quarterTurns) {
@@ -337,9 +345,9 @@
           element.dataset.color = sticker.color;
           element.style.backgroundColor = colors[sticker.color];
         }
-        const solved = history.length === 0;
+        const solved = isSolvedCube();
         document.querySelector("#statusText").textContent = solved ? "Cube is solved" : "Cube in progress";
-        document.querySelector("#moveCount").textContent = String(history.length);
+        document.querySelector("#moveCount").textContent = String(moveCount);
         cubeNet.setAttribute("aria-label", solved ? "Solved Rubik's cube, shown as a flat cube net" : "Unsolved Rubik's cube, shown as a flat cube net");
         document.querySelector("#solveButton").disabled = solved;
       }
@@ -371,8 +379,8 @@
           }
         }
         if (trackHistory) {
-          if (history.length > 0 && history[history.length - 1] === inverseMove(move)) history.pop();
-          else history.push(move);
+          history.push(move);
+          moveCount += 1;
         }
         renderCube();
       }
@@ -405,7 +413,8 @@
           : solutionIndex === 0
             ? `Follow ${solution.length} move${solution.length === 1 ? "" : "s"} to solve your cube.`
             : `Now do <strong>${solution[solutionIndex]}</strong>${solutionIndex + 1 < solution.length ? `, then ${solution[solutionIndex + 1]}.` : "."}`;
-        solutionMovesElement.querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+        const activeChip = solutionMovesElement.querySelector(".active");
+        activeChip?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
       }
 
       function setNotice(message = "", isError = false) {
@@ -416,6 +425,7 @@
       function loadMoves(moves) {
         createSolvedCube();
         history = [];
+        moveCount = 0;
         clearSolution();
         for (const move of moves) applyTurn(move);
         renderCube();
@@ -467,17 +477,16 @@
       });
 
       document.querySelector("#solveButton").addEventListener("click", () => {
-        if (history.length === 0) return;
+        if (isSolvedCube()) return;
         solution = history.slice().reverse().map(inverseMove);
-        for (const move of solution) applyTurn(move);
-        solutionIndex = solution.length;
+        solutionIndex = 0;
         renderSolution();
-        setNotice("Cube solved.");
+        setNotice(`Solution ready: follow ${solution.length} move${solution.length === 1 ? "" : "s"}.`);
       });
 
       nextStepButton.addEventListener("click", () => {
         if (!solution || solutionIndex >= solution.length) return;
-        applyTurn(solution[solutionIndex]);
+        applyTurn(solution[solutionIndex], false);
         solutionIndex += 1;
         renderSolution();
       });
@@ -485,13 +494,14 @@
       previousStepButton.addEventListener("click", () => {
         if (!solution || solutionIndex <= 0) return;
         solutionIndex -= 1;
-        applyTurn(inverseMove(solution[solutionIndex]));
+        applyTurn(inverseMove(solution[solutionIndex]), false);
         renderSolution();
       });
 
       document.querySelector("#resetButton").addEventListener("click", () => {
         createSolvedCube();
         history = [];
+        moveCount = 0;
         clearSolution();
         setNotice("Cube reset to solved.");
         renderCube();
