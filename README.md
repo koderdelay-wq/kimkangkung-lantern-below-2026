@@ -1,29 +1,29 @@
-# Cube Lab
+# The Lantern Below
 
-Cube Lab is a browser-based Rubik's Cube practice and solver interface. It supports standard
-face turns, custom scrambles, random 20-move scrambles, reset, and a step-by-step solution
-guide.
+An original offline point-and-click adventure set at a moonlit harbor observatory.
 
-## Run
+## Play
 
-Open `index.html` directly in a modern browser, or serve the repository with:
+Serve the static game with:
 
 ```sh
-python3 -m http.server 4173
+npm run serve
 ```
 
-Then visit `http://localhost:4173`.
+Open `http://127.0.0.1:8080`. The game also opens directly from `game/index.html`.
 
-## Test
+Puzzle:
 
-```sh
-npm install
-npm test
-```
+1. Read the pond notice.
+2. Select Moon Dew and click the brass lantern.
+3. Select the Brass Key and click the observatory door.
 
-## Make.fun solver entry
+Mouse and keyboard controls are supported. Use keys `1` and `2` to select inventory items and `Escape` to close dialogue.
 
-`main.ts` is the Node 22 entry point for the Make.fun Rubik's Cube Solver bounty. It reads
-`cube.txt` from each instance under `MAKEFUN_INPUT_DIR` (default `/input`) and writes a
-valid `solution.txt` under `MAKEFUN_OUTPUT_DIR` (default `/output`). It uses a deterministic
-two-phase search and requires no runtime packages.
+## Screenshots
+
+Real Chromium renders are stored in `screenshots/`.
+
+## Entry
+
+`main.ts` copies `game/` and `screenshots/` to `/output`, then creates `dossier.json` with the official Make.fun vendored library. Set `MAKEFUN_OUTPUT_DIR` outside the grader to inspect the output locally.

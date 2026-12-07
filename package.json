@@ -1,12 +1,15 @@
 {
-  "name": "cube-lab",
+  "name": "the-lantern-below",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/*.test.mjs",
+    "serve": "node serve.ts",
+    "capture": "node scripts/capture.mjs"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^26.1.0",
+    "playwright": "^1.65.2"
   }
 }

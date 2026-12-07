@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lantern Below</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="game" aria-label="The Lantern Below point and click adventure">
+    <header class="topbar">
+      <div>
+        <p class="chapter">CHAPTER I · THE FIRST LIGHT</p>
+        <h1>The Lantern Below</h1>
+      </div>
+      <button id="soundButton" class="sound-button" type="button" aria-label="Toggle sound">♪ Sound</button>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Lantern workshop scene">
+      <svg class="painting" viewBox="0 0 1280 720" role="img" aria-label="A painted moonlit workshop with a character, brass lantern, moon pond, and red observatory door">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#101a42"/>
+            <stop offset=".62" stop-color="#314b79"/>
+            <stop offset="1" stop-color="#d09a78"/>
+          </linearGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#18364a"/>
+            <stop offset="1" stop-color="#091a28"/>
+          </linearGradient>
+          <radialGradient id="moonGlow">
+            <stop offset="0" stop-color="#fff4bd" stop-opacity=".9"/>
+            <stop offset=".45" stop-color="#f6ce75" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#f6ce75" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+        <rect width="1280" height="720" fill="url(#sky)"/>
+        <circle cx="1040" cy="138" r="58" fill="#fff2b5"/>
+        <circle cx="1062" cy="126" r="58" fill="#243962"/>
+        <circle cx="1040" cy="138" r="210" fill="url(#moonGlow)" filter="url(#soft)"/>
+        <g fill="#0d1d35" opacity=".82">
+          <path d="M0 330L95 260l76 70 118-118 105 118 78-72 130 72v390H0z"/>
+          <path d="M778 330l82-88 58 67 94-132 120 153 148-116v506H778z"/>
+        </g>
+        <path d="M0 440Q260 390 515 438T1280 420V720H0z" fill="url(#ground)"/>
+        <ellipse cx="1080" cy="526" rx="170" ry="64" fill="#76a6a5" opacity=".58"/>
+        <ellipse cx="1080" cy="526" rx="115" ry="38" fill="#c1e0ca" opacity=".28"/>
+        <g id="observatory">
+          <rect x="688" y="250" width="330" height="300" rx="6" fill="#9d4f46"/>
+          <path d="M658 270l194-140 198 140z" fill="#253d5a"/>
+          <path d="M760 130l92-67 94 67z" fill="#192f49"/>
+          <rect x="823" y="385" width="120" height="165" rx="60" fill="#151e30"/>
+          <circle cx="883" cy="436" r="43" fill="#d69d58"/>
+          <circle cx="883" cy="436" r="23" fill="#ffe5a0"/>
+          <path d="M823 550h120v45H823z" fill="#713a3d"/>
+          <g fill="#e6b96d" opacity=".8">
+            <rect x="718" y="320" width="64" height="78" rx="32"/>
+            <rect x="984" y="320" width="30" height="78" rx="15"/>
+          </g>
+        </g>
+        <g id="lantern">
+          <ellipse cx="530" cy="580" rx="54" ry="14" fill="#07131e" opacity=".6"/>
+          <path d="M500 430h60l-8 115h-44z" fill="#1c2933"/>
+          <path d="M510 452h40v62h-40z" fill="#f1bd62" opacity=".9"/>
+          <path d="M530 452v62M510 484h40" stroke="#7a5a35" stroke-width="5"/>
+          <path d="M500 430q30-42 60 0M506 430h48" fill="none" stroke="#1c2933" stroke-width="10"/>
+        </g>
+        <g id="mira" transform="translate(348 350)">
+          <ellipse cx="0" cy="246" rx="76" ry="18" fill="#07131e" opacity=".5"/>
+          <path d="M-50 118q50-42 100 0l20 126H-70z" fill="#d7a35b"/>
+          <path d="M-38 124q38-26 76 0l-8 120H-30z" fill="#b75e50"/>
+          <circle cx="0" cy="64" r="52" fill="#8a5a43"/>
+          <path d="M-53 57q4-72 53-72 50 0 55 72-40-38-108 0z" fill="#30283d"/>
+          <circle cx="-18" cy="68" r="5" fill="#20233a"/>
+          <circle cx="18" cy="68" r="5" fill="#20233a"/>
+          <path d="M-11 94q11 8 22 0" fill="none" stroke="#5c342c" stroke-width="5" stroke-linecap="round"/>
+          <path d="-50 126l-68 82M50 126l78 58" fill="none" stroke="#8a5a43" stroke-width="22" stroke-linecap="round"/>
+          <rect x="-62" y="230" width="124" height="17" rx="8" fill="#30283d"/>
+        </g>
+        <g id="pondSign" transform="translate(1120 450)">
+          <rect x="-10" y="-5" width="18" height="150" fill="#493a34"/>
+          <path d="M-78 0h156v92H-78z" fill="#d0a675"/>
+          <path d="M-58 24h116M-58 48h82M-58 72h104" stroke="#66503c" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <g fill="#b9d6b2" opacity=".65">
+          <circle cx="170" cy="548" r="8"/><circle cx="210" cy="520" r="5"/><circle cx="255" cy="562" r="7"/>
+          <circle cx="1160" cy="610" r="6"/><circle cx="1210" cy="582" r="9"/>
+        </g>
+      </svg>
+
+      <button class="hotspot hotspot-observatory" data-hotspot="door" type="button" aria-label="Red observatory door">
+        <span>Observatory door</span>
+      </button>
+      <button class="hotspot hotspot-lantern" data-hotspot="lantern" type="button" aria-label="Sleeping brass lantern">
+        <span>Brass lantern</span>
+      </button>
+      <button class="hotspot hotspot-sign" data-hotspot="sign" type="button" aria-label="Weathered pond sign">
+        <span>Weathered sign</span>
+      </button>
+
+      <div class="dialogue" id="dialogue" role="status" aria-live="polite">
+        <p class="speaker" id="speaker">MIRA</p>
+        <p id="dialogueText">The observatory light has gone out. I need to wake it before the harbor bell rings.</p>
+        <button id="continueButton" type="button">Continue</button>
+      </div>
+
+      <div class="inventory" aria-label="Inventory">
+        <p>INVENTORY</p>
+        <button class="item" data-item="key" type="button" title="Brass key">
+          <span class="item-art key-art"></span>
+          <span>Brass key</span>
+        </button>
+        <button class="item" data-item="vial" type="button" title="Moon dew vial">
+          <span class="item-art vial-art"></span>
+          <span>Moon dew</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
