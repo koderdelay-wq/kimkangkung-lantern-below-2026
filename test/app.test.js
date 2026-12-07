@@ -1,11 +1,13 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const { JSDOM } = require("jsdom");
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { JSDOM } from "jsdom";
 
 function loadApp() {
-  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const html = fs.readFileSync(path.join(testDir, "..", "index.html"), "utf8");
   const dom = new JSDOM(html, {
     runScripts: "dangerously",
     pretendToBeVisual: true
