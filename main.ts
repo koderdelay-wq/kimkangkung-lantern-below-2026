@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Cube, moveName } from './cube.mjs';
 import { initTables, solve } from './twophase.mjs';
@@ -19,6 +19,10 @@ for (const id of readdirSync(inputDir).sort()) {
   }
   if (moves === null) throw new Error(`${id}/cube.txt has no solution within 22 moves`);
 
-  mkdirSync(join(outputDir, id), { recursive: true });
-  writeFileSync(join(outputDir, id, 'solution.txt'), moves.map(moveName).join(' ') + '\n');
+  const instanceOutputDir = join(outputDir, id);
+  mkdirSync(instanceOutputDir, { recursive: true });
+  chmodSync(instanceOutputDir, 0o755);
+  const solutionPath = join(instanceOutputDir, 'solution.txt');
+  writeFileSync(solutionPath, moves.map(moveName).join(' ') + '\n');
+  chmodSync(solutionPath, 0o644);
 }
